@@ -1,0 +1,112 @@
+# 英语训练系统配置文件
+# English Training System Configuration
+
+# 应用配置 (Application Configuration)
+app:
+  name: "英语发音训练系统"
+  version: "2.0.0"
+  debug: true
+  host: "0.0.0.0"
+  port: 8000
+
+# 目录配置 (Directory Configuration)
+directories:
+  audio: "audio"
+  uploads: "uploads"
+  models: "models"
+  data: "data"
+  tests: "tests"
+
+# TTS配置 (Text-to-Speech Configuration)
+tts:
+  # 默认语音设置
+  default_voice_en: "en-US-AriaNeural"
+  default_voice_zh: "zh-CN-XiaoxiaoNeural"
+  # 支持的语言
+  supported_languages:
+    - "en-US"
+    - "zh-CN"
+    - "en-GB"
+    - "en-AU"
+  # 音频设置
+  audio:
+    format: "mp3"
+    sample_rate: 16000
+    bitrate: 128
+
+# ASR配置 (Automatic Speech Recognition Configuration)
+asr:
+  # Whisper模型大小选择
+  # tiny: 最快，准确率较低
+  # base: 平衡选择
+  # small: 较好的准确率
+  # medium: 高准确率，较慢
+  # large: 最高准确率，最慢
+  model_size: "base"
+  # 支持的语言
+  supported_languages:
+    - "en"
+    - "zh"
+  # 处理设置
+  processing:
+    chunk_length: 30  # 音频分块长度（秒）
+    device: "auto"    # auto/cpu/cuda
+
+# 发音评估配置 (Pronunciation Evaluation Configuration)
+evaluation:
+  # 评分权重
+  scoring:
+    accuracy_weight: 0.5    # 发音准确度权重
+    fluency_weight: 0.3     # 流利度权重
+    completeness_weight: 0.2 # 完整度权重
+  # 评分等级
+  rating:
+    excellent: 4.5   # 优秀
+    good: 3.5        # 良好
+    fair: 2.5        # 一般
+    poor: 1.5        # 较差
+    fail: 0.0        # 不合格
+  # 音素评估
+  phoneme:
+    enabled: true
+    similarity_threshold: 0.7
+
+# 流利度分析配置 (Fluency Analysis Configuration)
+fluency:
+  # 目标语速（词/分钟）
+  target_wpm: 150
+  # 允许的语速范围
+  wpm_range:
+    min: 100
+    max: 200
+  # 停顿阈值（秒）
+  pause_threshold: 0.5
+  # 填充词检测
+  filler_words:
+    - "um"
+    - "uh"
+    - "like"
+    - "you know"
+
+# 用户配置 (User Configuration)
+users:
+  # 最大练习记录数
+  max_practice_records: 1000
+  # 数据保留天数
+  data_retention_days: 365
+
+# 日志配置 (Logging Configuration)
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+
+# 前端配置 (Frontend Configuration)
+frontend:
+  host: "0.0.0.0"
+  port: 8501
+  theme:
+    primaryColor: "#FF4B4B"
+    backgroundColor: "#FFFFFF"
+    secondaryBackgroundColor: "#F0F2F6"
+    textColor: "#262730"

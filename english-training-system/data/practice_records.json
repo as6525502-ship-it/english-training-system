@@ -1,0 +1,18 @@
+[
+  {
+    "id": "81484786-4ddb-48f2-a292-ab2089afb5b6",
+    "user_id": "f691818a-5a96-4357-a597-52be6bdd9e32",
+    "text": "Hello world",
+    "score": 4.5,
+    "rating": "优秀",
+    "accuracy_score": 4.5,
+    "fluency_score": 4.5,
+    "completeness_score": 4.5,
+    "timestamp": "2026-02-03T12:30:26.684890",
+    "mistakes": [],
+    "suggestions": [
+      "继续努力"
+    ],
+    "duration_seconds": 10.0
+  }
+]

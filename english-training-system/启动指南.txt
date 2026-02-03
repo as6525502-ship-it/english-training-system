@@ -1,0 +1,121 @@
+=================================================================
+    English Training System - Manual Startup Guide
+    英语训练系统 - 手动启动指南
+=================================================================
+
+If start.bat doesn't work, please follow these steps manually.
+
+如果start.bat无法运行，请按以下步骤手动启动：
+
+=================================================================
+STEP 1: Open Command Prompt (打开命令提示符)
+=================================================================
+
+1. Press Windows + R (按Windows+R)
+2. Type "cmd" and press Enter (输入cmd并回车)
+3. Navigate to project folder (进入项目目录):
+   cd C:\english-training-system
+
+=================================================================
+STEP 2: Install Dependencies (安装依赖)
+=================================================================
+
+Type the following command and press Enter:
+(输入以下命令并回车:)
+
+pip install -r requirements.txt
+
+If this fails, install packages one by one:
+(如果失败，逐个安装:)
+
+pip install fastapi uvicorn streamlit
+pip install edge-tts librosa soundfile scipy numpy pandas
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+pip install openai-whisper
+
+=================================================================
+STEP 3: Start Backend Service (启动后端服务)
+=================================================================
+
+1. Type the following and press Enter:
+   (输入以下命令并回车:)
+
+   cd backend
+   python -m uvicorn main:app --host 0.0.0.0 --port 8000
+
+2. You should see: "Uvicorn running on http://0.0.0.0:8000"
+3. Keep this window open! (不要关闭此窗口!)
+
+=================================================================
+STEP 4: Start Frontend Service (启动前端服务)
+=================================================================
+
+1. Open a NEW command prompt window (打开新的命令提示符窗口)
+   - Press Windows + R, type "cmd", press Enter
+2. Navigate to project folder:
+   cd C:\english-training-system
+3. Type the following and press Enter:
+   streamlit run frontend/app.py
+
+4. You should see: "You can now view your Streamlit app in your browser"
+5. Browser should automatically open
+
+=================================================================
+STEP 5: Use the System (使用系统)
+=================================================================
+
+1. Open your web browser (打开浏览器)
+2. Go to: http://localhost:8501
+3. You should see the English Training System interface
+
+=================================================================
+TROUBLESHOOTING (故障排除)
+=================================================================
+
+Problem: "python is not recognized"
+(问题: python命令未识别)
+
+Solution: Add Python to system PATH, or use:
+(解决方案: 将Python添加到系统PATH，或使用:)
+
+C:\Python312\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
+
+Problem: Port already in use
+(问题: 端口被占用)
+
+Solution: Change port number or end the process:
+(解决方案: 更改端口号或结束进程)
+
+netstat -ano | findstr :8501
+taskkill /PID <PID> /F
+
+Problem: Cannot access http://localhost:8501
+(问题: 无法访问http://localhost:8501)
+
+Solution: Check if services are running:
+(解决方案: 检查服务是否运行)
+
+- Is the command prompt still open?
+- Do you see "Uvicorn running on http://0.0.0.0:8000"?
+- Do you see "Streamlit app in your browser"?
+
+Problem: FFmpeg not found
+(问题: 未找到FFmpeg)
+
+Solution: Install FFmpeg and add to PATH
+(解决方案: 安装FFmpeg并添加到PATH)
+
+Download: https://www.gyan.dev/ffmpeg/builds/
+Extract to C:\ffmpeg
+Add C:\ffmpeg\bin to system PATH
+
+=================================================================
+Need Help? (需要帮助?)
+
+Check log files:
+(查看日志文件:)
+
+- Backend logs: logs\backend.log
+- Frontend logs: logs\frontend.log
+
+=================================================================

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "f691818a-5a96-4357-a597-52be6bdd9e32",
+    "name": "TestUser",
+    "created_at": "2026-02-03T12:30:26.659743",
+    "last_active": "2026-02-03T12:30:26.659743",
+    "total_practice_count": 1,
+    "total_practice_time": 10.0,
+    "average_score": 4.5,
+    "level": "beginner",
+    "achievements": []
+  }
+]
